@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SF Cheat-Sheet: Point Size → Cap Height (mm)</title>
+<style>
+  :root { --pad: 14px; --radius: 10px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --sys: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif; }
+  body { font-family: var(--sys); margin: 0; color: #111; background: #f7f7f8; }
+  header { padding: 20px var(--pad); background: white; border-bottom: 1px solid #e6e6e6; position: sticky; top: 0; z-index: 2;}
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  p.hint { margin: 0; color: #555; font-size: 14px; }
+  main { padding: 18px var(--pad) 64px; display: grid; gap: 16px; grid-template-columns: 1fr; }
+  .card { background: white; border: 1px solid #e6e6e6; border-radius: var(--radius); padding: 16px; }
+  .grid { display: grid; gap: 12px; }
+  .grid.cols { grid-template-columns: repeat(6, minmax(0,1fr)); }
+@media (max-width: 1024px) {
+  .grid.cols { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .grid.cols { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 520px) {
+  .grid.cols { grid-template-columns: 1fr; }
+}
+input, select, button { width: 100%; box-sizing: border-box; }
+  .grid.cols > label { display: grid; gap: 6px; }
+  label span { font-size: 12px; color: #555; }
+  input, select, button { font: 14px var(--sys); padding: 10px 10px; border: 1px solid #d5d5d5; border-radius: 8px; background: #fff; }
+  input[type="number"] { text-align: right; }
+  button { cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px; border-bottom: 1px dashed #ececec; font-variant-numeric: tabular-nums lining-nums; }
+  th { text-align: left; color: #444; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  code { font-family: var(--mono); background: #fafafa; border: 1px solid #eee; border-radius: 6px; padding: 2px 6px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .pill { background: #f1f1f3; padding: 4px 8px; border-radius: 999px; font-size: 12px; color: #444; }
+  .sample { display: inline-block; background: #fafafa; border: 1px solid #e9e9e9; border-radius: 6px; padding: 8px 10px; line-height: 1.2; font-family: -apple-system, system-ui, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif; white-space: nowrap; }
+  .barWrap { position: relative; height: 24px; background: #fcfcfc; border: 1px solid #eee; border-radius: 6px; overflow: hidden; }
+  .bar { position: absolute; left: 0; top: 0; height: 100%; background: #e5f3ff; border-right: 1px solid #b7dcff; }
+  .barLabel { position: absolute; left: 8px; top: 2px; font-size: 12px; color: #065; }
+  .mmRuler { position: relative; height: 50px; border: 1px solid #e9e9e9; background: white; border-radius: 6px; }
+  .tick { position: absolute; bottom: 0; width: 1px; background: #222; }
+  .tick.l { height: 30px; }
+  .tick.m { height: 22px; }
+  .tick.s { height: 14px; }
+  .tickLabel { position: absolute; bottom: 32px; transform: translateX(-50%); font-size: 11px; color: #333; }
+  .warn { color: #9a5a00; background: #fff8eb; border: 1px solid #ffe0a8; padding: 10px; border-radius: 8px; }
+  .ok { color: #075e00; background: #eaffea; border: 1px solid #bbecbb; padding: 10px; border-radius: 8px; }
+  footer { color: #666; font-size: 12px; padding: 14px var(--pad); }
+  .kbd { font-family: var(--mono); background: #eee; padding: 1px 5px; border-radius: 4px; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<header>
+  <h1>San Francisco cheat-sheet: <em>Point size → Cap height (mm)</em></h1>
+  <p class="hint">Enter only user-facing settings. Math: cap_mm = capHeight_pt × ((native_px/logical_pt)/PPI × 25.4).</p>
+  <div id="qlWarning" class="warn" style="margin-top:8px;">If you opened this in <strong>Quick Look</strong> from the Files app, interactive features may be disabled and form fields can overlap. Tap <em>Share</em> → <strong>Open in Safari</strong> to use the calculator.</div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="grid cols">
+      <label>
+        <span>Device PPI</span>
+        <input id="ppi" type="number" step="0.1" value="254" />
+      </label>
+      <label>
+        <span>Native width (px)</span>
+        <input id="nativePx" type="number" step="1" value="3024" />
+      </label>
+      <label>
+        <span>Logical width (“Looks like/Default/Zoomed” in <strong>points</strong>)</span>
+        <input id="logicalPt" type="number" step="1" value="1512" />
+      </label>
+      <label>
+        <span>SF cap-height ratio (capHeight_pt ÷ point size)</span>
+        <input id="capRatio" type="number" step="0.01" min="0.50" max="0.90" value="0.70" />
+      </label>
+      <label>
+        <span>Sample text</span>
+        <input id="sampleText" type="text" value="Hamburgefonstiv 0123456789" />
+      </label>
+      <label>
+        <span>Presets</span>
+        <select id="presets">
+          <option value="">— choose —</option>
+          <option value="460,1179,393">iPhone 15 Pro — Default (PPI 460, 1179 px, 393 pt)</option>
+          <option value="460,1179,320">iPhone 15 Pro — Display Zoom (PPI 460, 1179 px, 320 pt)</option>
+          <option value="264,2388,834">iPad Pro 11″ — Default (PPI 264, 2388 px, 834 pt)</option>
+          <option value="254,3024,1512">MacBook Pro 14″ — Default “1512” (PPI 254, 3024 px, 1512 pt)</option>
+          <option value="254,3024,1800">MacBook Pro 14″ — More Space “1800” (PPI 254, 3024 px, 1800 pt)</option>
+          <option value="338,410,205">Apple Watch Ultra 2 — Default (PPI 338, 410 px, 205 pt)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row" style="margin-top:12px;">
+      <div id="factorPill" class="pill">mm per cap-pt: —</div>
+      <div id="pxPerPtPill" class="pill">px/pt: — · CSS px/mm: —</div>
+      <button id="recalc" type="button">Recalculate</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <strong>Point sizes to show</strong>
+      <input id="sizes" type="text" value="11,12,13,14,17,20,28,34,44,60,96,144" style="flex:1; min-width:280px;" />
+      <button id="addRow" type="button">Add custom row</button>
+    </div>
+    <div class="row" style="margin-top:8px;">
+      <span class="pill">Font family used in samples: <code>-apple-system</code></span>
+      <span class="pill">Line-height: <code>1.2</code></span>
+    </div>
+
+    <div style="overflow:auto; margin-top:12px;">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Point size</th>
+            <th>Assumed capHeight_pt</th>
+            <th>Cap height (mm)</th>
+            <th>On-screen sample</th>
+            <th>Cap-height marker</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 style="margin-top:0;">Screen calibration (mm ruler)</h3>
+    <div class="mmRuler" id="ruler"></div>
+    <p class="hint" style="margin-top:8px;">With a physical ruler, verify that the ticks are spaced by 1&nbsp;mm. If not, check PPI, native px, logical points, and browser zoom.</p>
+  </section>
+
+  <section class="card">
+    <h3 style="margin:0 0 8px;">Diagnostics & Self‑tests</h3>
+    <div id="diag" class="warn" style="margin-bottom:8px;">Run tests to validate conversions in your current settings.</div>
+    <div class="row">
+      <button id="runTests" type="button">Run self‑tests</button>
+      <div id="testResults" class="pill" style="background:#eef8ff; color:#054;">—</div>
+    </div>
+    <ul id="testList" style="margin:10px 0 0 18px;"></ul>
+  </section>
+
+  <section class="card">
+    <div class="ok" id="ok">Safari/Firefox at <span class="kbd">100%</span> should produce correct physical sizes, as long as your inputs match the device’s user-visible settings and no OS-level “text only” zoom is active.</div>
+    <div class="warn" id="warn" style="margin-top:10px;">
+      Tips:
+      <ul style="margin:6px 0 0 18px;">
+        <li>On <strong>macOS</strong>, use the Displays “<em>Looks like …</em>” number for <em>Logical width (pt)</em>.</li>
+        <li>On <strong>iPhone/iPad</strong>, use <em>Default</em> vs <em>Zoomed / More Space</em> logical widths.</li>
+        <li>Ensure browser zoom is <span class="kbd">100%</span>. Disable “Zoom Text Only”.</li>
+        <li>If you know the exact SF <em>capHeight_pt</em> for a given size/style (from native code), adjust the cap-ratio to match.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Math: <code>mm_per_cap_pt = (nativePx/logicalPt)/PPI * 25.4</code>, <code>cap_mm = capHeight_pt × mm_per_cap_pt</code>. CSS px for N Apple layout points uses <code>Npx</code>.
+</footer>
+
+<script>
+(function(){
+  const $ = (sel) => document.querySelector(sel);
+  const ppiEl = $("#ppi");
+  const nativePxEl = $("#nativePx");
+  const logicalPtEl = $("#logicalPt");
+  const capRatioEl = $("#capRatio");
+  const presetsEl = $("#presets");
+  const sampleTextEl = $("#sampleText");
+  const sizesEl = $("#sizes");
+  const tblBody = document.querySelector("#tbl tbody");
+  const factorPill = $("#factorPill");
+  const pxPerPtPill = $("#pxPerPtPill");
+  const rulerEl = $("#ruler");
+  const testList = $("#testList");
+  const testResults = $("#testResults");
+
+  // Convert physical millimeters -> CSS px using user-facing settings only
+  // device px = (mm / 25.4) * PPI
+  // CSS px  = device px / (device px per Apple layout point)  [pxPerPt]
+  function cssPxFromMM(mm, ppi, pxPerPt) {
+    return (mm / 25.4) * (ppi / pxPerPt);
+  }
+  function mmFromCssPx(cssPx, ppi, pxPerPt) {
+    return (cssPx * pxPerPt / ppi) * 25.4;
+  }
+
+  presetsEl.addEventListener("change", () => {
+    if(!presetsEl.value) return;
+    const [ppi, nativePx, logicalPt] = presetsEl.value.split(",").map(Number);
+    ppiEl.value = ppi;
+    nativePxEl.value = nativePx;
+    logicalPtEl.value = logicalPt;
+    recompute();
+  });
+
+  document.querySelector("#recalc").addEventListener("click", recompute);
+  document.querySelector("#addRow").addEventListener("click", () => {
+    const arr = sizesEl.value.split(",").map(s=>parseFloat(s.trim())).filter(n=>!isNaN(n));
+    arr.push(Math.max(12, Math.round((arr[arr.length-1]||20)*1.25)));
+    sizesEl.value = arr.join(",");
+    recompute();
+  });
+
+  [ppiEl, nativePxEl, logicalPtEl, capRatioEl, sampleTextEl, sizesEl].forEach(el=>{
+    el.addEventListener("input", recompute);
+  });
+
+  function computeFactors() {
+    const ppi = Number(ppiEl.value);
+    const nativePx = Number(nativePxEl.value);
+    const logicalPt = Number(logicalPtEl.value);
+    const dpr = (typeof window.devicePixelRatio === 'number' && isFinite(window.devicePixelRatio) && window.devicePixelRatio>0) ? window.devicePixelRatio : 1;
+
+    if (!(ppi>0 && nativePx>0 && logicalPt>0)) {
+      pxPerPtPill.textContent = `px/pt: — · CSS px/mm: —`;
+      factorPill.textContent = `mm per cap-pt: —`;
+      return { mmPerCapPt: 0, pxPerPt: 0, ppi, dpr };
+    }
+
+    const pxPerPt = nativePx / logicalPt;               // user-visible mode mapping
+    const mmPerCapPt = (pxPerPt / ppi) * 25.4;          // physical conversion
+    const cssPxPerMM = (ppi / pxPerPt) / 25.4;          // how many CSS px per mm
+
+    pxPerPtPill.textContent = `px/pt: ${pxPerPt.toFixed(3)} · CSS px/mm: ${cssPxPerMM.toFixed(3)} (DPR: ${dpr.toFixed(2)})`;
+    factorPill.textContent = `mm per cap-pt: ${mmPerCapPt.toFixed(4)}`;
+    return { mmPerCapPt, pxPerPt, ppi, dpr, cssPxPerMM };
+  }
+
+  function buildRows() {
+    tblBody.innerHTML = "";
+    const { mmPerCapPt, pxPerPt, ppi } = computeFactors();
+    if (!(mmPerCapPt>0)) return;
+
+    const capRatio = Number(capRatioEl.value);
+    const sampleText = sampleTextEl.value || "Hamburgefonstiv 0123456789";
+    const sizes = sizesEl.value.split(",").map(s=>Number(s.trim())).filter(n=>!isNaN(n));
+
+    sizes.forEach((pt, idx) => {
+      const capPt = pt * capRatio;              // cap height in *layout points*
+      const capMM = capPt * mmPerCapPt;         // physical millimeters
+
+      const tr = document.createElement("tr");
+
+      const tdIdx = document.createElement("td");
+      tdIdx.textContent = idx + 1;
+
+      const tdPt = document.createElement("td");
+      tdPt.textContent = `${pt.toFixed(1)} pt`;
+
+      const tdCapPt = document.createElement("td");
+      tdCapPt.textContent = `${capPt.toFixed(2)} pt`;
+
+      const tdCapMM = document.createElement("td");
+      tdCapMM.textContent = `${capMM.toFixed(2)} mm`;
+
+      const tdSample = document.createElement("td");
+      const sample = document.createElement("span");
+      sample.className = "sample";
+      // Show N Apple layout points as N CSS px (do NOT use CSS 'pt').
+      sample.style.fontSize = pt + "px";
+      sample.textContent = sampleText + " — " + pt.toFixed(1) + " pt";
+      tdSample.appendChild(sample);
+
+      const tdBar = document.createElement("td");
+      const wrap = document.createElement("div");
+      wrap.className = "barWrap";
+      const bar = document.createElement("div");
+      bar.className = "bar";
+      // Draw a bar whose *physical* length equals capMM, using ppi & pxPerPt
+      const cssPx = cssPxFromMM(capMM, ppi, pxPerPt);
+      bar.style.width = cssPx + "px";
+      const label = document.createElement("div");
+      label.className = "barLabel";
+      label.textContent = `${capMM.toFixed(2)} mm`;
+      wrap.appendChild(bar);
+      wrap.appendChild(label);
+      tdBar.appendChild(wrap);
+
+      [tdIdx, tdPt, tdCapPt, tdCapMM, tdSample, tdBar].forEach(td=>tr.appendChild(td));
+      tblBody.appendChild(tr);
+    });
+  }
+
+  function drawRuler() {
+    const { ppi, pxPerPt } = computeFactors();
+    const widthPx = rulerEl.clientWidth; // CSS px
+    rulerEl.innerHTML = "";
+    // mm that fit in available CSS px
+    const maxMM = Math.min(200, Math.max(10, Math.round(widthPx / ((ppi/pxPerPt)/25.4))));
+    for (let mm=0; mm<=maxMM; mm++) {
+      const x = cssPxFromMM(mm, ppi, pxPerPt);
+      const tick = document.createElement("div");
+      tick.className = "tick " + (mm%10===0 ? "l" : (mm%5===0 ? "m" : "s"));
+      tick.style.left = x + "px";
+      rulerEl.appendChild(tick);
+      if (mm%10===0) {
+        const lab = document.createElement("div");
+        lab.className = "tickLabel";
+        lab.style.left = x + "px";
+        lab.textContent = mm + " mm";
+        rulerEl.appendChild(lab);
+      }
+    }
+  }
+
+  function recompute() {
+    // Hide the Quick Look warning once JS is running
+    const qlw = document.getElementById('qlWarning');
+    if (qlw) qlw.style.display = 'none';
+
+    computeFactors();
+    buildRows();
+    drawRuler();
+  }
+
+  // -------- Self tests ---------
+  function approxEqual(a,b,eps=1e-6){ return Math.abs(a-b) <= eps * Math.max(1, Math.abs(a), Math.abs(b)); }
+  function addTest(name, pass, msg){
+    const li = document.createElement('li');
+    li.textContent = (pass ? '✅ ' : '❌ ') + name + (msg? ' — ' + msg : '');
+    testList.appendChild(li);
+  }
+  function runSelfTests(){
+    testList.innerHTML = '';
+    const { ppi, pxPerPt, cssPxPerMM, mmPerCapPt } = computeFactors();
+    const okParams = (ppi>0 && pxPerPt>0);
+    addTest('Params valid', okParams, `ppi=${ppi}, pxPerPt=${pxPerPt.toFixed(3)}`);
+    if(!okParams){ testResults.textContent = 'Tests aborted: invalid inputs.'; return; }
+
+    // Test 1: mm <-> CSS px round-trip
+    const mm = 100;
+    const px = cssPxFromMM(mm, ppi, pxPerPt);
+    const mm2 = mmFromCssPx(px, ppi, pxPerPt);
+    addTest('mm → px → mm invertible', approxEqual(mm, mm2, 1e-9), `100mm → ${px.toFixed(3)}px → ${mm2.toFixed(6)}mm`);
+
+    // Test 2: cssPxPerMM agrees with direct formula
+    const cssPerMM = (ppi/pxPerPt)/25.4;
+    addTest('cssPxPerMM formula', approxEqual(cssPxPerMM, cssPerMM, 1e-12), `${cssPxPerMM.toFixed(6)} vs ${cssPerMM.toFixed(6)}`);
+
+    // Test 3: cap-mm factor
+    const capFactor = (pxPerPt/ppi) * 25.4;
+    addTest('mm per cap-pt formula', approxEqual(mmPerCapPt, capFactor, 1e-12), `${mmPerCapPt.toFixed(6)} vs ${capFactor.toFixed(6)}`);
+
+    // Test 4: known preset sanity — MBP14 More Space (254,3024,1800)
+    const sanity = (Number(ppiEl.value)===254 && Number(nativePxEl.value)===3024 && Number(logicalPtEl.value)===1800);
+    if (sanity){
+      addTest('MBP14 More Space px/pt', approxEqual(pxPerPt, 3024/1800, 1e-12), `${pxPerPt.toFixed(6)} expected ${(3024/1800).toFixed(6)}`);
+      const cssPerMMExpect = (254/(3024/1800))/25.4;
+      addTest('MBP14 CSS px/mm', approxEqual(cssPxPerMM, cssPerMMExpect, 1e-12), `${cssPxPerMM.toFixed(6)} expected ${cssPerMMExpect.toFixed(6)}`);
+    }
+
+    const allPassed = Array.from(testList.children).every(li=>li.textContent.startsWith('✅'));
+    testResults.textContent = allPassed ? 'All tests passed' : 'Some tests failed — see list';
+    testResults.style.background = allPassed ? '#eaffea' : '#fff5f5';
+    testResults.style.color = allPassed ? '#075e00' : '#8a0000';
+  }
+
+  $("#runTests").addEventListener('click', runSelfTests);
+
+  window.addEventListener("resize", drawRuler);
+  // initial paint
+  recompute();
+})();
+</script>
+</body>
+</html>
